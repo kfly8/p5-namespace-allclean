@@ -65,7 +65,7 @@
          "web" : "https://github.com/kfly8/p5-namespace-allclean"
       }
    },
-   "version" : "v0.40.0",
+   "version" : "v0.41.0",
    "x_authority" : "cpan:KFLY",
    "x_contributors" : [
       "kfly8 <kfly@cpan.org>",

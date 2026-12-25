@@ -1,6 +1,8 @@
 Revision history for Perl extension namespace-allclean
 
 {{$NEXT}}
+
+v0.41.0 2026-12-25T13:22:49Z
     - Clean subroutines whose names have non-ASCII characters.
     - Require Perl 5.24, use versions like v1.2.3, and release via GitHub Actions.
 
