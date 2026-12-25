@@ -1,5 +1,15 @@
+use strict;
+use warnings;
+
+# Skipped without the libraries: the other tests of this distribution only need Test::More
+BEGIN {
+    unless (eval { require Test2::V0; require Test2::Tools::FastCheck; 1 }) {
+        require Test::More;
+        Test::More::plan(skip_all => 'Test2::V0 and Test2::Tools::FastCheck are needed');
+    }
+}
+
 use Test2::V0;
-use Test2::Require::Module 'Test2::Tools::FastCheck';
 use Test2::Tools::FastCheck;
 use utf8;
 

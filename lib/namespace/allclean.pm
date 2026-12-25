@@ -16,10 +16,9 @@ sub import {
  
         # Package::Stash::XS returns a name with wide characters as its UTF-8 bytes
         no strict 'refs';
-        my $stash = \%{"${cleanee}::"};
         my @clean = map {
             my $name = $_;
-            utf8::decode($name) unless exists $stash->{$name};
+            utf8::decode($name) unless exists &{"${cleanee}::$name"};
             $name;
         } keys %$subs;
 
