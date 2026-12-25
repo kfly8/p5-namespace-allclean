@@ -14,8 +14,15 @@ sub import {
     on_scope_end {
         my $subs = namespace::clean->get_functions($cleanee);
  
-        my @clean = keys %$subs;
- 
+        # Package::Stash::XS returns a name with wide characters as its UTF-8 bytes
+        no strict 'refs';
+        my $stash = \%{"${cleanee}::"};
+        my @clean = map {
+            my $name = $_;
+            utf8::decode($name) unless exists $stash->{$name};
+            $name;
+        } keys %$subs;
+
         namespace::clean->clean_subroutines($cleanee, @clean);
     };
 }
