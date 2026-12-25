@@ -1,8 +1,8 @@
 package namespace::allclean;
-use strict;
+use v5.24;
 use warnings;
 
-our $VERSION = "0.04";
+our $VERSION = "v0.40.0";
 
 use B::Hooks::EndOfScope;
 use namespace::clean;
